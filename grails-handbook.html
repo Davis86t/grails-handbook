@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Grails 6 Developer Handbook</title>
+
+    <style>
+        @page {
+            margin: 0.75in;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #ffffff;
+            color: #111111;
+            line-height: 1.45;
+            font-size: 11pt;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 600;
+            color: #222222;
+            margin-top: 0;
+        }
+
+        h1 {
+            font-size: 24pt;
+            margin-bottom: 0.2em;
+        }
+
+        h2 {
+            font-size: 16pt;
+            margin-top: 1.6em;
+            margin-bottom: 0.4em;
+            border-bottom: 1px solid #dddddd;
+            padding-bottom: 0.15em;
+        }
+
+        h3 {
+            font-size: 13pt;
+            margin-top: 1em;
+            margin-bottom: 0.3em;
+        }
+
+        p {
+            margin: 0.2em 0 0.6em;
+        }
+
+        ul,
+        ol {
+            margin: 0.1em 0 0.8em 1.1em;
+            padding: 0;
+        }
+
+        li {
+            margin: 0.15em 0;
+        }
+
+        code {
+            font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+            font-size: 0.9em;
+            background: #f5f5f5;
+            padding: 0.05em 0.25em;
+            border-radius: 3px;
+        }
+
+        pre {
+            font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+            font-size: 0.85em;
+            background: #f6f6f6;
+            padding: 0.6em 0.8em;
+            border-radius: 4px;
+            overflow: auto;
+            border: 1px solid #e2e2e2;
+        }
+
+        a {
+            color: #0b61a4;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 7.5in;
+            margin: 0 auto;
+            padding: 0.2in 0;
+        }
+
+        section.page {
+            page-break-after: always;
+            padding: 0.1in 0.05in;
+        }
+
+        section.page:last-of-type {
+            page-break-after: auto;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .muted {
+            color: #777777;
+            font-size: 0.9em;
+        }
+
+        .spacer-lg {
+            margin-top: 3rem;
+        }
+
+        .spacer-md {
+            margin-top: 1.5rem;
+        }
+
+        .cover {
+            min-height: 9.5in;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-title {
+            font-size: 32pt;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.3em;
+        }
+
+        .cover-subtitle {
+            font-size: 13pt;
+            margin-bottom: 2em;
+            color: #444444;
+        }
+
+        .cover-meta {
+            font-size: 10pt;
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        .cover-author {
+            margin-top: 2.5em;
+            font-size: 9.5pt;
+            color: #777777;
+        }
+
+        /* Table of contents */
+
+        .toc-title {
+            margin-bottom: 0.5em;
+        }
+
+        .toc-list {
+            list-style: none;
+            margin: 0.5em 0 0;
+            padding: 0;
+        }
+
+        .toc-list li {
+            margin: 0.18em 0;
+        }
+
+        .toc-section {
+            font-weight: 600;
+        }
+
+        .toc-sub {
+            margin-left: 1.3em;
+            font-weight: 400;
+        }
+
+        .toc-pagehint {
+            float: right;
+            color: #aaaaaa;
+            font-size: 0.9em;
+        }
+
+        /* Diagram system */
+
+        .diagram {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 0.75rem;
+            margin: 0.8rem 0 1.4rem;
+        }
+
+        .diagram.horizontal {
+            flex-direction: row;
+        }
+
+        .diagram.vertical {
+            flex-direction: column;
+        }
+        .diagram.vertical .node {
+            flex: 0 0 auto;      /* vertical steps shouldn't stretch */
+            width: 260px;
+            max-width: 260px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+        .diagram-wrap {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            margin: 0.3rem 0 0.9rem;
+        }
+
+        .diagram-caption {
+            font-size: 0.9em;
+            color: #666666;
+            margin-top: -0.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        
+        .node {
+            border: 1px solid #444444;
+            border-radius: 6px;
+            padding: 0.55rem 0.85rem;
+            max-width: 260px;
+            background: #fafafa;
+            flex: 1 1 220px; /* allow shrink/wrap for horizontal flows */
+            text-align: left;
+        }
+
+
+        .node strong {
+            display: block;
+            margin-bottom: 0.15em;
+        }
+
+        .node.note {
+            border-style: dashed;
+            background: #fdfdfd;
+        }
+
+        .arrow {
+            flex: 0 0 auto;
+            font-size: 1.4rem;
+            padding: 0 0.2rem;
+            line-height: 1;
+            align-self: center;
+        }
+
+        .arrow.small {
+            font-size: 1.1rem;
+        }
+
+        .arrow-ortho-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 0.15rem 0 0.6rem;
+        }
+
+        .arrow-ortho-svg {
+            width: 220px;
+            height: 40px;
+        }
+
+        .arrow-ortho-svg path {
+            stroke: #444444;
+            stroke-width: 1.4;
+            fill: none;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+        }
+
+        .lane-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .lane-label {
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #555555;
+            border-right: 1px solid #dddddd;
+            padding-right: 0.5rem;
+            margin-right: 0.3rem;
+            min-width: 4.5rem;
+            text-align: right;
+        }
+
+        /* Callouts */
+
+        .callout {
+            border-left: 3px solid #0b61a4;
+            padding: 0.4rem 0.7rem;
+            margin: 0.6rem 0 0.9rem;
+            background: #f5f9ff;
+            font-size: 0.95em;
+        }
+
+        .callout-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Small utilities */
+
+        .columns-2 {
+            column-count: 2;
+            column-gap: 1.2rem;
+        }
+
+        .kv-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .kv-table th,
+        .kv-table td {
+            border: 1px solid #dddddd;
+            padding: 0.25rem 0.4rem;
+            font-size: 0.9em;
+        }
+
+        .kv-table th {
+            background: #f3f3f3;
+            text-align: left;
+        }
+
+        /* --- 1.1 File structure layout (polished) --- */
+
+        .fs-diagram-grid {
+            max-width: 540px;
+            margin: 0.9rem auto 0.3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.25rem;
+        }
+
+        .fs-diagram-box {
+            background: #fafafa;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 0.55rem 0.9rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .fs-diagram-title {
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .fs-diagram-text {
+            font-size: 0.95em;
+            color: #333333;
+        }
+
+        .fs-diagram-arrow {
+            text-align: center;
+            font-size: 1.1em;
+            color: #bbbbbb;
+            line-height: 1;
+        }
+
+        .fs-note {
+            margin-top: 0.4rem;
+            font-size: 0.9em;
+            color: #777777;
+            text-align: center;
+        }
+
+        /* Cards under the diagram */
+
+        .fs-cheatsheet {
+            margin-top: 1.1rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.9rem;
+            justify-items: center;
+            /* ensures cards center inside their column */
+        }
+
+        .fs-card {
+            background: #fafafa;
+            border: 1px solid #e4e4e4;
+            border-radius: 8px;
+            padding: 0.7rem 0.95rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+
+        .fs-card h4 {
+            margin: 0 0 0.25rem;
+            font-size: 0.95em;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #444444;
+        }
+
+        .fs-card ul {
+            margin: 0;
+            padding-left: 1.1rem;
+        }
+
+        .fs-card li {
+            margin: 0.12rem 0;
+        }
+
+        /* On narrow screens / small print widths, stack cards */
+
+        @media screen and (max-width: 900px) {
+            .fs-cheatsheet {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+
+        <!-- COVER PAGE -->
+        <section class="page">
+            <div class="cover">
+                <div>
+                    <div class="cover-title">Grails 6 Developer Handbook</div>
+                    <div class="cover-subtitle">
+                        Practical reference for everyday Grails engineering
+                    </div>
+
+                    <div class="cover-meta">
+                        <div><strong>Focus:</strong> Grails 6, Groovy, GORM, REST APIs</div>
+                        <div><strong>Audience:</strong> Grails developers &amp; teammates</div>
+                        <div class="spacer-md"></div>
+                        <div class="muted">
+                            Keep this nearby while working on Grails projects.<br />
+                            Lightweight, opinionated, and optimized for fast recall.
+                        </div>
+
+                        <div class="cover-author">
+                            Created by Tanner Davis<br />
+                            Version v1.0.0
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLE OF CONTENTS -->
+        <section class="page">
+            <h1 class="toc-title">Table of Contents</h1>
+            <p class="muted">
+                Page numbers are approximate and will depend on your printer / PDF settings.
+            </p>
+
+            <ol class="toc-list">
+                <li>
+                    <span class="toc-section">
+                        1. <a href="#file-structure">Grails 6 Project File Structure</a>
+                    </span>
+                    <span class="toc-pagehint">p. 3–4</span>
+                </li>
+                <li class="toc-sub">
+                    • Modules and key directories
+                </li>
+                <li class="toc-sub">
+                    • Source vs. config vs. runtime
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        2. <a href="#request-lifecycle">Grails Request Lifecycle</a>
+                    </span>
+                    <span class="toc-pagehint">p. 5</span>
+                </li>
+                <li class="toc-sub">
+                    • From HTTP request to response
+                </li>
+                <li class="toc-sub">
+                    • Where to hook in (filters, interceptors)
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        3. <a href="#gorm-lifecycle">GORM &amp; Persistence Lifecycle</a>
+                    </span>
+                    <span class="toc-pagehint">p. 6–7</span>
+                </li>
+                <li class="toc-sub">
+                    • Domain classes &amp; session
+                </li>
+                <li class="toc-sub">
+                    • Validation, events, transactions
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        4. <a href="#plugins">Grails Plugin Architecture</a>
+                    </span>
+                    <span class="toc-pagehint">p. 8</span>
+                </li>
+                <li class="toc-sub">
+                    • Types of plugins
+                </li>
+                <li class="toc-sub">
+                    • Where configuration lives
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        5. <a href="#rest-json">REST &amp; JSON in Grails</a>
+                    </span>
+                    <span class="toc-pagehint">p. 9–10</span>
+                </li>
+                <li class="toc-sub">
+                    • RESTful controllers
+                </li>
+                <li class="toc-sub">
+                    • Content negotiation &amp; JSON rendering
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        6. <a href="#controllers-services">Controllers &amp; Services Architecture</a>
+                    </span>
+                    <span class="toc-pagehint">p. 11–12</span>
+                </li>
+                <li class="toc-sub">
+                    • Thin controllers, fat services
+                </li>
+                <li class="toc-sub">
+                    • Cross-cutting concerns
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        7. <a href="#env-config">Environment Configuration &amp; Profiles</a>
+                    </span>
+                    <span class="toc-pagehint">p. 13–14</span>
+                </li>
+                <li class="toc-sub">
+                    • application.yml and overrides
+                </li>
+                <li class="toc-sub">
+                    • Profiles and environments
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        8. <a href="#di-beans">Dependency Injection &amp; Beans</a>
+                    </span>
+                    <span class="toc-pagehint">p. 15</span>
+                </li>
+                <li class="toc-sub">
+                    • Wiring services and beans
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        9. <a href="#testing">Testing in Grails</a>
+                    </span>
+                    <span class="toc-pagehint">p. 16–17</span>
+                </li>
+                <li class="toc-sub">
+                    • Unit, integration, and functional tests
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        10. <a href="#db-migrations">Database Migrations</a>
+                    </span>
+                    <span class="toc-pagehint">p. 18</span>
+                </li>
+                <li class="toc-sub">
+                    • Liquibase / schema evolution
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        11. <a href="#security">Security in Grails</a>
+                    </span>
+                    <span class="toc-pagehint">p. 19</span>
+                </li>
+                <li class="toc-sub">
+                    • Spring Security patterns
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        12. <a href="#performance">Performance &amp; Tuning</a>
+                    </span>
+                    <span class="toc-pagehint">p. 20</span>
+                </li>
+                <li class="toc-sub">
+                    • GORM and API performance
+                </li>
+
+                <li style="margin-top:0.6em;">
+                    <span class="toc-section">
+                        13. <a href="#glossary">Glossary</a>
+                    </span>
+                    <span class="toc-pagehint">p. 21</span>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 1. FILE STRUCTURE -->
+        <section id="file-structure" class="page">
+            <h1>1. Grails 6 Project File Structure</h1>
+            <p>
+                A Grails 6 application is a Gradle project with a layered directory
+                layout. Know where things live so you can navigate quickly.
+            </p>
+
+            <h2>1.1 Top-level layout</h2>
+
+            <!-- Top: simple vertical flow -->
+            <div class="fs-diagram-grid">
+                <div class="fs-diagram-box">
+                    <div class="fs-diagram-title">Root project</div>
+                    <div class="fs-diagram-text">
+                        Gradle build &amp; settings files, wrapper scripts, project metadata.
+                    </div>
+                </div>
+
+                <div class="fs-diagram-arrow">↓</div>
+
+                <div class="fs-diagram-box">
+                    <div class="fs-diagram-title">grails-app</div>
+                    <div class="fs-diagram-text">
+                        Framework-aware MVC layer: controllers, domain, services, conf, views, i18n.
+                    </div>
+                </div>
+
+                <div class="fs-diagram-arrow">↓</div>
+
+                <div class="fs-diagram-box">
+                    <div class="fs-diagram-title">src</div>
+                    <div class="fs-diagram-text">
+                        Plain Groovy/Java support code and tests under <code>src/main</code> and <code>src/test</code>.
+                    </div>
+                </div>
+            </div>
+
+            <p class="fs-note">
+                High-level split: build files, Grails-aware code, and general source.
+            </p>
+
+            <!-- Bottom: quick-reference cards -->
+            <div class="fs-cheatsheet">
+                <div class="fs-card">
+                    <h4>Root</h4>
+                    <ul>
+                        <li><code>build.gradle</code> – Dependencies, plugins, custom tasks.</li>
+                        <li><code>gradle.properties</code> – Version numbers, JVM args, flags.</li>
+                        <li><code>settings.gradle</code> – Multi-project configuration.</li>
+                        <li><code>gradlew</code> / <code>gradlew.bat</code> – Gradle wrapper scripts.</li>
+                    </ul>
+                </div>
+
+                <div class="fs-card">
+                    <h4>grails-app</h4>
+                    <ul>
+                        <li><code>controllers/</code> – Web endpoints (MVC, REST).</li>
+                        <li><code>domain/</code> – GORM domain classes (persistent model).</li>
+                        <li><code>services/</code> – Reusable application logic, business rules.</li>
+                        <li><code>conf/</code> – URL mappings, Spring beans, environment config.</li>
+                        <li><code>views/</code> – GSP views and layouts.</li>
+                        <li><code>i18n/</code> – Message bundles for localization.</li>
+                    </ul>
+                </div>
+
+                <div class="fs-card">
+                    <h4>src</h4>
+                    <ul>
+                        <li><code>src/main/groovy/</code> – Plain Groovy support classes.</li>
+                        <li><code>src/main/java/</code> – Plain Java support classes.</li>
+                        <li><code>src/integration-test/</code> – Integration tests.</li>
+                        <li><code>src/test/</code> – Unit tests.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>1.2 “Where does this go?” quick answers</h2>
+
+            <div class="callout">
+                <div class="callout-title">Heuristics for file placement</div>
+                <ul>
+                    <li><strong>Web endpoint?</strong> → <code>grails-app/controllers</code></li>
+                    <li><strong>Persistent entity?</strong> → <code>grails-app/domain</code></li>
+                    <li><strong>Business operation / use case?</strong> → <code>grails-app/services</code></li>
+                    <li><strong>Cross-cutting helper (no framework)?</strong> → <code>src/main/groovy</code> or
+                        <code>src/main/java</code>
+                    </li>
+                    <li><strong>URL routing?</strong> → <code>grails-app/conf/UrlMappings.groovy</code></li>
+                    <li><strong>Application config?</strong> → <code>grails-app/conf/application.yml</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. REQUEST LIFECYCLE -->
+        <section id="request-lifecycle" class="page">
+            <h1>2. Grails Request Lifecycle</h1>
+            <p>
+                The request lifecycle shows how an HTTP request flows through
+                Grails, where your code runs, and where you can hook in.
+            </p>
+
+            <h2>2.1 High-level flow</h2>
+
+            <div class="diagram-wrap">
+                <img src="diagrams/request-lifecycle.svg"
+                    alt="High-level Grails request lifecycle flow: Client to Servlet Container to URL Mappings to Controller to View/Renderer."
+                    style="max-width: 720px; width: 100%; display: block; margin: 0 auto;" />
+                <div class="diagram-caption">
+                    End-to-end HTTP request flow in a Grails app.
+                </div>
+            </div>
+
+            <h2>2.2 Places to hook in</h2>
+
+            <div class="diagram-wrap">
+                <img src="diagrams/request-hooks.svg"
+                    alt="Places to hook into the Grails request lifecycle: pre-processing interceptors, controller actions, service logic, and post handlers."
+                    style="max-width: 720px; width: 100%; display: block; margin: 0 auto;" />
+            </div>
+
+            <h2>2.3 Best practices</h2>
+            <ul>
+                <li>Keep controllers thin: coordinate, validate, delegate to services.</li>
+                <li>Keep stateful / transactional work in services, not controllers.</li>
+                <li>Use interceptors for cross-cutting concerns (auth, audit, etc.).</li>
+                <li>Return consistent status codes and response shapes for clients.</li>
+            </ul>
+        </section>
+
+        <!-- 3. GORM LIFECYCLE -->
+        <section id="gorm-lifecycle" class="page">
+            <h1>3. GORM &amp; Persistence Lifecycle</h1>
+            <p>
+                GORM is the persistence layer in Grails. Understanding the
+                entity lifecycle helps you avoid subtle bugs around validation,
+                transactions, and events.
+            </p>
+
+            <h2>3.1 Domain object lifecycle (simplified)</h2>
+
+            <div class="diagram-wrap">
+                <img src="diagrams/gorm-lifecycle.svg"
+                    alt="GORM domain object lifecycle: New, Validated, Persisted, Managed, with validation, insert, update, and delete events."
+                    style="max-width: 760px; width: 100%; display: block; margin: 0 auto;" />
+            </div>
+
+            <h2>3.2 Common GORM events</h2>
+
+            <div class="diagram-wrap">
+                <img src="diagrams/gorm-events.svg"
+                    alt="Common GORM events: beforeValidate and afterValidate, beforeInsert and beforeUpdate, afterInsert and afterUpdate, beforeDelete and afterDelete in a vertical flow."
+                    style="max-width: 600px; width: 100%; display: block; margin: 0 auto;" />
+            </div>
+
+            <h2>3.3 Transactions &amp; session tips</h2>
+            <ul>
+                <li>Services are transactional by default (configurable per method).</li>
+                <li>Do not keep domain instances around outside a web request or transaction.</li>
+                <li>Use queries that minimize N+1 (e.g. eager fetching where appropriate).</li>
+                <li>Prefer service methods for write operations, not controllers.</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">Rule of thumb</div>
+                <p>
+                    <strong>Read-only operations</strong> can be looser, but
+                    <strong>mutations</strong> should go through a transactional service
+                    method so you get a clear boundary for validation, events, and
+                    error handling.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. PLUGINS -->
+        <section id="plugins" class="page">
+            <h1>4. Grails Plugin Architecture</h1>
+            <p>
+                Plugins extend Grails with reusable functionality: persistence,
+                security, front-end integrations, and more. Treat them like small,
+                packaged mini-apps.
+            </p>
+
+            <h2>4.1 Where plugins appear</h2>
+
+            <div class="diagram-wrap">
+                <div class="diagram horizontal">
+                    <div class="node">
+                        <strong>Gradle</strong>
+                        <code>build.gradle</code><br />
+                        Plugin dependencies with versions.
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="node">
+                        <strong>Runtime</strong>
+                        Plugins contribute controllers, services, taglibs, config,
+                        and beans to your app context.
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="node">
+                        <strong>Configuration</strong>
+                        <code>application.yml</code> and other config files
+                        tune plugin behavior.
+                    </div>
+                </div>
+                <div class="diagram-caption">
+                    Plugins are declared in Gradle, wired at runtime, and configured via config files.
+                </div>
+            </div>
+
+            <h2>4.2 Types of plugins</h2>
+            <ul>
+                <li><strong>Core / framework plugins</strong> – shipped with Grails (GORM, REST, etc.).</li>
+                <li><strong>Community plugins</strong> – published for features like security, search, etc.</li>
+                <li><strong>In-house plugins</strong> – internal modules reused across company projects.</li>
+            </ul>
+
+            <h2>4.3 Best practices for plugin usage</h2>
+            <ul>
+                <li>Pin versions explicitly in <code>build.gradle</code> to avoid surprises.</li>
+                <li>Document all plugins and why they’re used in the project README.</li>
+                <li>Keep plugin configuration in one obvious place (e.g. grouped in <code>application.yml</code>).</li>
+                <li>Avoid “mystery” behavior – know what each plugin contributes (beans, URL mappings, filters).</li>
+            </ul>
+        </section>
+
+        <!-- 5. REST & JSON -->
+        <section id="rest-json" class="page">
+            <h1>5. REST &amp; JSON in Grails</h1>
+            <p>
+                Grails provides strong support for building RESTful JSON APIs.
+                Consistency matters more than cleverness: consistent URIs,
+                status codes, and response shapes make clients happy.
+            </p>
+
+            <h2>5.1 RESTful controller flow</h2>
+
+            <div class="diagram-wrap">
+                <div class="diagram horizontal">
+                    <div class="node">
+                        <strong>HTTP Request</strong>
+                        <code>GET /api/books/1</code>, <code>POST /api/books</code>, etc.
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="node">
+                        <strong>URL Mapping</strong>
+                        Maps <code>/api/books</code> to a REST controller and action.
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="node">
+                        <strong>REST Controller</strong>
+                        Action validates input, calls services, selects status code.
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="node">
+                        <strong>Renderer</strong>
+                        <code>respond</code> / <code>render</code> produces JSON payload.
+                    </div>
+                </div>
+                <div class="diagram-caption">
+                    Typical RESTful request handling pipeline.
+                </div>
+            </div>
+
+            <h2>5.2 Controller patterns</h2>
+
+            <pre>
+// Example: simple REST-style action (pseudocode)
+
+def save() {
+    def cmd = new BookCommand(request.JSON)
+    if (cmd.hasErrors()) {
+        respond cmd.errors, [status: BAD_REQUEST]
+        return
+    }
+
+    def result = bookService.createBook(cmd)
+    respond result, [status: CREATED]
+}
+      </pre>
+
+            <ul>
+                <li>Use command objects or DTOs for input validation, not domain classes directly.</li>
+                <li>Return <code>400</code> for validation issues, <code>404</code> when resource is missing.</li>
+                <li>Use <code>respond</code> with explicit status when possible for clarity.</li>
+            </ul>
+
+            <h2>5.3 JSON shape and status codes</h2>
+
+            <div class="callout">
+                <div class="callout-title">Recommended response envelope</div>
+                <ul>
+                    <li><code>data</code> – The main payload (object or list).</li>
+                    <li><code>error</code> – Null or structured error info (code, message, fields).</li>
+                    <li><code>meta</code> – Pagination, totals, hints (optional).</li>
+                </ul>
+            </div>
+
+            <ul>
+                <li><strong>200 OK</strong> – Successful GET, PUT, or PATCH.</li>
+                <li><strong>201 Created</strong> – Resource created; include <code>Location</code> header when possible.
+                </li>
+                <li><strong>204 No Content</strong> – Successful DELETE with no body.</li>
+                <li><strong>400 Bad Request</strong> – Validation or input errors.</li>
+                <li><strong>401/403</strong> – Authentication / authorization problems.</li>
+                <li><strong>404 Not Found</strong> – Resource not found.</li>
+                <li><strong>500+</strong> – Unexpected server errors (log and monitor).</li>
+            </ul>
+        </section>
+
+        <!-- 6. CONTROLLERS & SERVICES -->
+        <section id="controllers-services" class="page">
+            <h1>6. Controllers &amp; Services Architecture</h1>
+            <p>
+                Controllers are the “edges” of the system; services contain most of the
+                business logic. Keeping this separation clean makes the app easier to
+                test, refactor, and scale.
+            </p>
+
+            <h2>6.1 Layered flow</h2>
+
+            <div class="diagram-wrap">
+                <div class="diagram vertical">
+                    <div class="node">
+                        <strong>Controller</strong>
+                        Accepts HTTP requests, handles parameters, orchestrates services,
+                        chooses status codes and response format.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Service</strong>
+                        Encapsulates use cases, business rules, and transactions.
+                        Talks to GORM and other services.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>GORM / External Systems</strong>
+                        Domain classes, repositories, remote APIs, messaging, etc.
+                    </div>
+                </div>
+                <div class="diagram-caption">
+                    Controllers orchestrate; services implement business rules.
+                </div>
+            </div>
+
+            <h2>6.2 Controller guidelines</h2>
+            <ul>
+                <li>Limit controllers to parameter handling, validation, and orchestration.</li>
+                <li>Use a consistent naming scheme (e.g. <code>BookController</code> → <code>BookService</code>).</li>
+                <li>Do not embed business rules directly in controllers.</li>
+                <li>Decide on one JSON envelope pattern and stick to it across controllers.</li>
+            </ul>
+
+            <h2>6.3 Service guidelines</h2>
+            <ul>
+                <li>Model services around use cases or business capabilities (e.g. <code>CheckoutService</code>).</li>
+                <li>Let services own transaction boundaries for writes.</li>
+                <li>Return simple DTOs or view models from services, not raw domain instances if it leaks internal
+                    details.</li>
+                <li>Keep service methods cohesive and testable; avoid giant “God services”.</li>
+            </ul>
+
+            <h2>6.4 Cross-cutting concerns</h2>
+
+            <div class="diagram-wrap">
+                <div class="diagram vertical">
+                    <div class="node note">
+                        <strong>Authentication &amp; Authorization</strong>
+                        Implement via security plugins, interceptors, or filters.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node note">
+                        <strong>Logging &amp; Metrics</strong>
+                        Centralize log formats and correlation IDs; instrument
+                        key service methods.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node note">
+                        <strong>Error Handling</strong>
+                        Normalize error responses, avoid leaking internals to clients.
+                    </div>
+                </div>
+                <div class="diagram-caption">
+                    Keep cross-cutting logic out of individual controllers where possible.
+                </div>
+            </div>
+
+            <div class="callout">
+                <div class="callout-title">Quick smell checks</div>
+                <ul>
+                    <li>Controller over 200–300 lines? Consider moving logic to services.</li>
+                    <li>Service method touching too many concerns? Split into smaller services.</li>
+                    <li>Same logic repeated in multiple controllers? Extract a shared service.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 7. ENV CONFIG & PROFILES -->
+        <section id="env-config" class="page">
+            <h1>7. Environment Configuration &amp; Profiles</h1>
+            <p>
+                Grails uses a layered configuration system: <code>application.yml</code>,
+                environment-specific overrides, and optional profiles. Understanding this
+                helps you keep secrets out of code and avoid surprises between dev and prod.
+            </p>
+
+            <h2>7.1 application.yml basics</h2>
+
+            <table class="kv-table">
+                <tr>
+                    <th>Area</th>
+                    <th>Examples</th>
+                </tr>
+                <tr>
+                    <td>Server</td>
+                    <td><code>server.port</code>, <code>server.servlet.context-path</code></td>
+                </tr>
+                <tr>
+                    <td>DataSource</td>
+                    <td><code>dataSource.url</code>, <code>username</code>, <code>password</code>, <code>pooled</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td>GORM</td>
+                    <td><code>hibernate.cache.use_second_level_cache</code>, etc.</td>
+                </tr>
+                <tr>
+                    <td>Custom</td>
+                    <td><code>myapp.featureFlags.someFeature</code></td>
+                </tr>
+            </table>
+
+            <div class="callout">
+                <div class="callout-title">Guideline</div>
+                <p>
+                    Keep environment-agnostic defaults in <code>application.yml</code>,
+                    and override only what is truly different per environment
+                    (URLs, credentials, feature flags).
+                </p>
+            </div>
+
+            <h2>7.2 Environments: development, test, production</h2>
+            <p>
+                Grails supports environment-specific configuration blocks or separate
+                config files per environment. Common patterns:
+            </p>
+            <ul>
+                <li><strong>Development</strong> – verbose logging, in-memory DB, dev secrets.</li>
+                <li><strong>Test</strong> – test DB, controlled data, stable URLs.</li>
+                <li><strong>Production</strong> – real DB, tuned connection pools, secure settings.</li>
+            </ul>
+
+            <h2>7.3 Profiles</h2>
+            <p>
+                Grails profiles define skeletons and defaults for different types of apps
+                (e.g. <code>web</code>, <code>rest-api</code>). They influence:
+            </p>
+            <ul>
+                <li>Initial directory structure and sample code.</li>
+                <li>Default dependencies and plugins.</li>
+                <li>Build and test tasks you get out of the box.</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">Rule of thumb</div>
+                <p>
+                    Use the profile closest to your app’s shape (e.g. <code>rest-api</code> for
+                    JSON-only services). Avoid fighting the profile; align with it.
+                </p>
+            </div>
+        </section>
+
+        <!-- 8. DI & BEANS -->
+        <section id="di-beans" class="page">
+            <h1>8. Dependency Injection &amp; Beans in Grails</h1>
+            <p>
+                Grails sits on top of Spring. Controllers, services, and other components
+                are Spring beans, injected where needed for loose coupling and testability.
+            </p>
+
+            <h2>8.1 Service injection</h2>
+            <p>
+                In Grails, services are typically injected by name or type:
+            </p>
+
+            <pre>
+// In a controller or another service (Groovy)
+class BookController {
+
+    BookService bookService
+
+    def show(Long id) {
+        def book = bookService.get(id)
+        // ...
+    }
+}
+      </pre>
+
+            <ul>
+                <li>By default, services are singletons managed by Spring.</li>
+                <li>Use constructor injection where it makes tests cleaner (in plain Groovy/Java classes).</li>
+            </ul>
+
+            <h2>8.2 Custom beans</h2>
+
+            <div class="diagram-wrap">
+                <div class="diagram vertical">
+                    <div class="node">
+                        <strong>Configuration</strong>
+                        Define beans in a configuration class or <code>resources.groovy</code>.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Bean</strong>
+                        A plain Groovy/Java class with dependencies injected.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Usage</strong>
+                        Injected into controllers, services, or other beans.
+                    </div>
+                </div>
+                <div class="diagram-caption">
+                    Define once, reuse via injection.
+                </div>
+            </div>
+
+            <h2>8.3 Best practices</h2>
+            <ul>
+                <li>Prefer constructor injection in non-Grails classes for better testability.</li>
+                <li>Keep beans focused; one responsibility per bean when possible.</li>
+                <li>Avoid static access for shared services; use DI instead.</li>
+            </ul>
+        </section>
+
+        <!-- 9. TESTING -->
+        <section id="testing" class="page">
+            <h1>9. Testing in Grails</h1>
+            <p>
+                Testing keeps your Grails app from rotting as requirements change.
+                Aim for fast unit tests, meaningful integration tests, and focused functional tests.
+            </p>
+
+            <h2>9.1 Test types</h2>
+
+            <table class="kv-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Scope</th>
+                    <th>Examples</th>
+                </tr>
+                <tr>
+                    <td>Unit</td>
+                    <td>Single class, mocked dependencies</td>
+                    <td>Service methods, helpers</td>
+                </tr>
+                <tr>
+                    <td>Integration</td>
+                    <td>Grails container, GORM, real DB</td>
+                    <td>Services hitting DB, GORM events</td>
+                </tr>
+                <tr>
+                    <td>Functional</td>
+                    <td>Full stack via HTTP</td>
+                    <td>REST API endpoints, flows</td>
+                </tr>
+            </table>
+
+            <h2>9.2 Unit test patterns</h2>
+
+            <pre>
+// Example: service unit test (pseudocode)
+
+class BookServiceSpec extends Specification {
+
+    BookService bookService = new BookService()
+    def auditService = Mock(AuditService)
+
+    def setup() {
+        bookService.auditService = auditService
+    }
+
+    void "creates a book and audits"() {
+        when:
+        def result = bookService.createBook("Title")
+
+        then:
+        result != null
+        1 * auditService.record(_)
+    }
+}
+      </pre>
+
+            <ul>
+                <li>Mock collaborating services to isolate behavior.</li>
+                <li>Verify interactions (calls, arguments) and outcomes (return values, state).</li>
+            </ul>
+
+            <h2>9.3 Integration tests</h2>
+            <p>
+                Integration tests run with the full Grails context, including real GORM and plugins.
+                Use them for:
+            </p>
+            <ul>
+                <li>Testing domain constraints and events.</li>
+                <li>Verifying transactional boundaries and rollbacks.</li>
+                <li>Ensuring plugin behavior matches expectations.</li>
+            </ul>
+
+            <h2>9.4 Testing controllers and REST APIs</h2>
+            <ul>
+                <li>Use dedicated testing support to simulate requests and inspect responses.</li>
+                <li>Check status codes, JSON bodies, and error formats.</li>
+                <li>Stick to one or two representative tests per endpoint scenario (happy path, validation error, auth
+                    failure).</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">Rule of thumb</div>
+                <p>
+                    Favor more unit tests than integration tests, but don’t skip integration
+                    tests for critical behavior that depends on GORM or plugins.
+                </p>
+            </div>
+        </section>
+
+        <!-- 10. DB MIGRATIONS -->
+        <section id="db-migrations" class="page">
+            <h1>10. Database Migrations</h1>
+            <p>
+                Database changes should be explicit, versioned, and repeatable. Whether you use
+                Liquibase, Flyway, or rely on GORM auto-DDL in dev, treat schema changes as code.
+            </p>
+
+            <h2>10.1 Approaches</h2>
+            <ul>
+                <li><strong>Auto schema update (dev-only)</strong> – Fast for experiments, risky for shared
+                    environments.</li>
+                <li><strong>Migration tool</strong> – Liquibase or Flyway managing change logs and rollbacks.</li>
+                <li><strong>Manual SQL</strong> – Scripts stored in VCS with clear instructions.</li>
+            </ul>
+
+            <h2>10.2 Best practices</h2>
+            <ul>
+                <li>Never rely on implicit schema changes in production.</li>
+                <li>Version migration scripts and review them like code.</li>
+                <li>Test migrations against a copy of production-like data when possible.</li>
+                <li>Avoid destructive changes without a rollback plan.</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <div class="diagram vertical">
+                    <div class="node">
+                        <strong>Design change</strong>
+                        New column, table, or constraint.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Migration script</strong>
+                        Add change to a migration file in VCS.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Apply in lower envs</strong>
+                        Dev, test, staging.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Apply in production</strong>
+                        Following release or deployment procedures.
+                    </div>
+                </div>
+                <div class="diagram-caption">
+                    Treat schema changes as part of the deployment pipeline.
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. SECURITY -->
+        <section id="security" class="page">
+            <h1>11. Security in Grails</h1>
+            <p>
+                Security is layered: authentication, authorization, input validation, and
+                secure defaults. Many apps rely on the Spring Security Core plugin to
+                handle users, roles, and login flows.
+            </p>
+
+            <h2>11.1 Common layers</h2>
+
+            <div class="diagram-wrap">
+                <div class="diagram vertical">
+                    <div class="node">
+                        <strong>Transport</strong>
+                        Use HTTPS in production; secure cookies and headers.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Authentication</strong>
+                        Login, tokens, or SSO managed via security plugins or custom providers.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Authorization</strong>
+                        Roles/permissions restricting access to controllers and methods.
+                    </div>
+                    <div class="arrow small">↓</div>
+                    <div class="node">
+                        <strong>Input &amp; Output</strong>
+                        Validate inputs; avoid injecting user data into queries or HTML without escaping.
+                    </div>
+                </div>
+                <div class="diagram-caption">
+                    Defense in depth, not a single switch.
+                </div>
+            </div>
+
+            <h2>11.2 Controller-level security</h2>
+            <ul>
+                <li>Restrict access by URL or controller/action using security configuration.</li>
+                <li>Fail closed: assume access is denied unless explicitly granted.</li>
+                <li>Return consistent responses for unauthorized and unauthenticated cases.</li>
+            </ul>
+
+            <h2>11.3 Common pitfalls</h2>
+            <ul>
+                <li>Trusting client-side checks (hide/show) without server-side enforcement.</li>
+                <li>Building dynamic queries from raw request parameters.</li>
+                <li>Returning internal error messages or stack traces to clients.</li>
+            </ul>
+        </section>
+
+        <!-- 12. PERFORMANCE -->
+        <section id="performance" class="page">
+            <h1>12. Performance &amp; Tuning</h1>
+            <p>
+                Performance is mostly about data access patterns and response sizes.
+                Measure first, then optimize the hot spots.
+            </p>
+
+            <h2>12.1 GORM performance tips</h2>
+            <ul>
+                <li>Watch out for N+1 queries when loading collections.</li>
+                <li>Use query methods that fetch only what you need (projections, pagination).</li>
+                <li>Cache reference data where appropriate.</li>
+                <li>Profile slow queries with your database tools.</li>
+            </ul>
+
+            <h2>12.2 API performance tips</h2>
+            <ul>
+                <li>Avoid returning giant payloads when clients only need summaries.</li>
+                <li>Add pagination to list endpoints and document limits.</li>
+                <li>Consider async or background processing for heavy tasks.</li>
+                <li>Instrument endpoints to track latency and error rates.</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">Rule of thumb</div>
+                <p>
+                    Start with clear SLAs (e.g. 95% of requests under 500 ms), then adjust
+                    database access and payload size to hit those goals.
+                </p>
+            </div>
+        </section>
+
+        <!-- 13. GLOSSARY -->
+        <section id="glossary" class="page">
+            <h1>13. Glossary</h1>
+            <p>
+                Quick reference for common terms used in this handbook.
+            </p>
+
+            <table class="kv-table">
+                <tr>
+                    <th>Term</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>GORM</td>
+                    <td>Grails Object Relational Mapping; persistence layer for domain classes.</td>
+                </tr>
+                <tr>
+                    <td>Domain class</td>
+                    <td>A persistent entity mapped to a database table via GORM.</td>
+                </tr>
+                <tr>
+                    <td>Controller</td>
+                    <td>Web entry point handling HTTP requests and responses.</td>
+                </tr>
+                <tr>
+                    <td>Service</td>
+                    <td>Reusable component containing business logic, often transactional.</td>
+                </tr>
+                <tr>
+                    <td>Profile</td>
+                    <td>Grails project archetype defining structure and defaults (e.g. rest-api).</td>
+                </tr>
+                <tr>
+                    <td>Environment</td>
+                    <td>Named runtime context such as development, test, or production.</td>
+                </tr>
+                <tr>
+                    <td>REST</td>
+                    <td>Representational State Transfer; style of HTTP-based APIs.</td>
+                </tr>
+                <tr>
+                    <td>DTO</td>
+                    <td>Data Transfer Object; a class used to carry data between layers.</td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+</body>
+
+</html>

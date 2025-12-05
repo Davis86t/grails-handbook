@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="650" height="220" viewBox="0 0 650 220"
+     xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+
+  <defs>
+    <style><![CDATA[
+      .lf-box {
+        fill: #fafafa;
+        stroke: #444444;
+        stroke-width: 1.4;
+        rx: 10; ry: 10;
+      }
+      .lf-title {
+        font-family: system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        fill: #111111;
+      }
+      .lf-text {
+        font-family: system-ui, sans-serif;
+        font-size: 15px;
+        fill: #111111;
+      }
+      .lf-line {
+        stroke: #444444;
+        stroke-width: 1.4;
+        fill: none;
+        stroke-linecap: round;
+      }
+      .lf-caption {
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        fill: #666666;
+      }
+    ]]></style>
+
+    <!-- Arrowhead same size as events diagram -->
+    <marker id="lf-arrow" markerWidth="8" markerHeight="8"
+            refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#444444"/>
+    </marker>
+  </defs>
+
+  <!-- Layout: four boxes in a row, centered horizontally -->
+  <!-- Box width = 130, x positions = 30, 190, 350, 510 -->
+
+  <!-- New -->
+  <rect class="lf-box" x="30" y="50" width="130" height="90"/>
+  <text class="lf-title" x="45" y="80">New</text>
+  <text class="lf-text"  x="45" y="104">Object created</text>
+  <text class="lf-text"  x="45" y="122">but not persisted.</text>
+
+  <!-- Validated -->
+  <rect class="lf-box" x="190" y="50" width="130" height="90"/>
+  <text class="lf-title" x="205" y="80">Validated</text>
+  <text class="lf-text"  x="205" y="104">Constraints</text>
+  <text class="lf-text"  x="205" y="122">checked.</text>
+
+  <!-- Persisted -->
+  <rect class="lf-box" x="350" y="50" width="130" height="90"/>
+  <text class="lf-title" x="365" y="80">Persisted</text>
+  <text class="lf-text"  x="365" y="104">Saved to the</text>
+  <text class="lf-text"  x="365" y="122">database.</text>
+
+  <!-- Managed -->
+  <rect class="lf-box" x="510" y="50" width="130" height="90"/>
+  <text class="lf-title" x="525" y="80">Managed</text>
+  <text class="lf-text"  x="525" y="104">Attached to</text>
+  <text class="lf-text"  x="525" y="122">session/cache.</text>
+
+  <!-- Arrows between boxes -->
+  <line class="lf-line" x1="160" y1="95" x2="190" y2="95" marker-end="url(#lf-arrow)"/>
+  <line class="lf-line" x1="320" y1="95" x2="350" y2="95" marker-end="url(#lf-arrow)"/>
+  <line class="lf-line" x1="480" y1="95" x2="510" y2="95" marker-end="url(#lf-arrow)"/>
+
+  <!-- Caption -->
+  <text class="lf-caption" x="325" y="180" text-anchor="middle">
+    New → Validated → Persisted → Managed (simplified GORM entity lifecycle)
+  </text>
+
+</svg>

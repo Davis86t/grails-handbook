@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="650" height="600" viewBox="0 0 650 600"
+     xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+
+  <defs>
+    <style><![CDATA[
+      .ev-box {
+        fill: #fafafa;
+        stroke: #444444;
+        stroke-width: 1.4;
+        rx: 10; ry: 10;
+      }
+      .ev-title {
+        font-family: system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        fill: #111111;
+      }
+      .ev-text {
+        font-family: system-ui, sans-serif;
+        font-size: 15px;
+        fill: #111111;
+      }
+      .ev-line {
+        stroke: #444444;
+        stroke-width: 1.4;
+        fill: none;
+        stroke-linecap: round;
+      }
+    ]]></style>
+
+    <!-- Arrowhead SAME SIZE as 3.1 diagram -->
+    <marker id="ev-arrow" markerWidth="8" markerHeight="8"
+            refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#444444"/>
+    </marker>
+  </defs>
+
+  <!-- Box width = 460px (matches 3.1 visual weight), centered at x=95 -->
+
+  <!-- BOX 1 -->
+  <rect class="ev-box" x="95" y="40" width="460" height="100"/>
+  <text class="ev-title" x="115" y="75">beforeValidate / afterValidate</text>
+  <text class="ev-text"  x="115" y="105">Adjust data or add errors before/after validation.</text>
+
+  <!-- Arrow 1 -->
+  <line class="ev-line" x1="325" y1="140" x2="325" y2="175" marker-end="url(#ev-arrow)"/>
+
+  <!-- BOX 2 -->
+  <rect class="ev-box" x="95" y="175" width="460" height="100"/>
+  <text class="ev-title" x="115" y="210">beforeInsert / beforeUpdate</text>
+  <text class="ev-text"  x="115" y="240">Last chance to enforce invariants before hitting the DB.</text>
+
+  <!-- Arrow 2 -->
+  <line class="ev-line" x1="325" y1="275" x2="325" y2="310" marker-end="url(#ev-arrow)"/>
+
+  <!-- BOX 3 -->
+  <rect class="ev-box" x="95" y="310" width="460" height="120"/>
+  <text class="ev-title" x="115" y="345">afterInsert / afterUpdate</text>
+  <text class="ev-text"  x="115" y="375">React to changes (e.g., send events).</text>
+  <text class="ev-text"  x="115" y="400">Avoid heavy work here.</text>
+
+  <!-- Arrow 3 -->
+  <line class="ev-line" x1="325" y1="430" x2="325" y2="465" marker-end="url(#ev-arrow)"/>
+
+  <!-- BOX 4 -->
+  <rect class="ev-box" x="95" y="465" width="460" height="100"/>
+  <text class="ev-title" x="115" y="500">beforeDelete / afterDelete</text>
+  <text class="ev-text"  x="115" y="530">Cleanup related data, invalidate caches.</text>
+
+</svg>
