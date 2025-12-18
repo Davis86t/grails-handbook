@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MSSU Grails Upgrade Playbook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --border-soft: #d4d4d8;
+      --border-strong: #9ca3af;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent-blue: #2563eb;
+      --accent-amber: #f59e0b;
+      --accent-green: #16a34a;
+      --section-header: #e5edff;
+      --pill-bg: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f3f4f6;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+    }
+
+    .sheet {
+      width: 1100px;
+      max-width: 100%;
+      background: var(--bg-main);
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      padding: 18px 20px 22px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .sheet {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        padding: 10mm 10mm 10mm;
+      }
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      margin-bottom: 2px;
+    }
+
+    .title {
+      font-size: 24px;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .pill-row {
+      margin-top: 4px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+    }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #9ca3af;
+      background: var(--pill-bg);
+      white-space: nowrap;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .sections {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section {
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      background: var(--section-header);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .section-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .section-icon {
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-body {
+      padding: 7px 9px 8px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .section-body p {
+      margin: 0 0 4px;
+    }
+
+    .section-body ul,
+    .section-body ol {
+      margin: 3px 0 4px 16px;
+      padding: 0;
+    }
+
+    .section-body li {
+      margin-bottom: 2px;
+    }
+
+    .tag-row {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px dashed #cbd5f5;
+      background: #eff6ff;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 18px;
+    }
+
+    @media (max-width: 800px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      background: #f9fafb;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="header">
+      <div class="subtitle">Internal reference · MSSU IT</div>
+      <div class="title">MSSU Grails Upgrade Playbook</div>
+      <div class="pill-row">
+        <div class="pill">FOCUS: Grails 6.0 upgrades</div>
+        <div class="pill">USE: print · glance · follow</div>
+        <div class="pill">STACK: Grails · Groovy · Java 17 · DB</div>
+      </div>
+      <div class="meta-row">
+        <span class="badge">
+          <span class="badge-dot"></span>
+          Production-facing guideline
+        </span>
+        <span>Created by Tanner Davis · Version 1.0</span>
+      </div>
+    </header>
+
+    <main class="sections">
+
+      <!-- 0. Purpose -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">🎯</div>
+          <div>
+            <div class="section-kicker">0. Purpose</div>
+            <div class="section-title">Why this playbook exists</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>
+            Provide a consistent, repeatable process for upgrading legacy Grails applications
+            (2.x → 6.x) to <span class="code">Grails 6.0</span>, while keeping production stable,
+            reducing upgrade risk, and documenting what changed.
+          </p>
+          <div class="tag-row">
+            <div class="tag">Scope: existing MSSU apps only</div>
+            <div class="tag">Goal: safe, boring upgrades</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Pre-Upgrade Checklist -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">🧾</div>
+          <div>
+            <div class="section-kicker">1. Pre-Upgrade Checklist</div>
+            <div class="section-title">Do not skip this phase</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>Before touching code, capture the current state:</p>
+          <div class="two-col">
+            <div>
+              <strong>Environment & stack</strong>
+              <ul>
+                <li>Current Grails version</li>
+                <li>Java / JDK version</li>
+                <li>Database + driver versions</li>
+                <li>Build tool version (Gradle / older)</li>
+              </ul>
+            </div>
+            <div>
+              <strong>Risk & integrations</strong>
+              <ul>
+                <li>List all plugins + versions</li>
+                <li>Flag deprecated / unmaintained plugins</li>
+                <li>Document external systems & scheduled jobs</li>
+                <li>Note any “do not break” areas / users</li>
+              </ul>
+            </div>
+          </div>
+          <p><strong>Freeze the app:</strong> tag current main branch, pause new features, and create a dedicated upgrade branch.</p>
+        </div>
+      </section>
+
+      <!-- 2. Strategy Overview -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">🧭</div>
+          <div>
+            <div class="section-kicker">2. Upgrade Strategy Overview</div>
+            <div class="section-title">Big-picture sequence</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <p>Every upgrade follows the same high-level flow:</p>
+          <ol>
+            <li>Move the JVM to <strong>Java 17</strong>.</li>
+            <li>Bump <span class="code">Gradle</span> wrapper to a supported version.</li>
+            <li>Bump <span class="code">grailsVersion</span> and <span class="code">gormVersion</span>.</li>
+            <li>Upgrade or replace incompatible plugins.</li>
+            <li>Normalize configuration into <span class="code">application.yml</span>.</li>
+            <li>Update GORM and Groovy code that uses deprecated APIs.</li>
+            <li>Fix compile errors → then runtime errors → then edge cases.</li>
+          </ol>
+          <p>Output of this phase: the app builds and starts under Grails 6 with all core flows reachable.</p>
+        </div>
+      </section>
+
+      <!-- 3. Step-by-Step Procedure -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">⚙️</div>
+          <div>
+            <div class="section-kicker">3. Step-by-Step Upgrade Procedure</div>
+            <div class="section-title">Concrete steps to run per app</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <ol>
+            <li>
+              <strong>Update Java to 17</strong><br />
+              Align local SDK, CI, and server JVMs. Ensure <span class="code">sourceCompatibility</span> /
+              <span class="code">targetCompatibility</span> match.
+            </li>
+            <li>
+              <strong>Update Gradle wrapper</strong><br />
+              Example: <span class="code">./gradlew wrapper --gradle-version 7.6.1</span>.
+              Re-run <span class="code">./gradlew clean build</span> and fix build-script issues.
+            </li>
+            <li>
+              <strong>Bump Grails & GORM</strong><br />
+              Update <span class="code">grailsVersion</span> and <span class="code">gormVersion</span> in
+              <span class="code">gradle.properties</span> or <span class="code">build.gradle</span>.
+            </li>
+            <li>
+              <strong>Audit and replace plugins</strong><br />
+              Upgrade supported plugins, replace abandoned ones, or move behavior into
+              services/config where practical.
+            </li>
+            <li>
+              <strong>Migrate configuration</strong><br />
+              Consolidate old <span class="code">Config.groovy</span> / <span class="code">application.groovy</span>
+              into <span class="code">application.yml</span>. Check environment-specific overrides.
+            </li>
+            <li>
+              <strong>Update GORM usage</strong><br />
+              Fix domain mappings, deprecated dynamic finders, criteria queries, and transaction
+              annotations. Watch for lazy/eager loading differences.
+            </li>
+            <li>
+              <strong>Resolve compile-time issues</strong><br />
+              Fix Groovy/Java incompatibilities, imports, and removed APIs until the project compiles cleanly.
+            </li>
+            <li>
+              <strong>Run the app & fix runtime errors</strong><br />
+              Use <span class="code">grails run-app</span> or <span class="code">bootRun</span>, then walk
+              through key flows and address stack traces as they appear.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4. Post-Upgrade Validation -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">✅</div>
+          <div>
+            <div class="section-kicker">4. Post-Upgrade Validation</div>
+            <div class="section-title">Prove the app still behaves</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="two-col">
+            <div>
+              <strong>Smoke test matrix</strong>
+              <ul>
+                <li>Login and session handling</li>
+                <li>Main dashboards / landing pages</li>
+                <li>Core CRUD flows and forms</li>
+                <li>Search, filters, and pagination</li>
+                <li>File uploads/downloads</li>
+                <li>APIs and external integrations</li>
+              </ul>
+            </div>
+            <div>
+              <strong>Environment validation</strong>
+              <ul>
+                <li>Dev, test, and prod/stage run the same artifact</li>
+                <li>Config overrides load correctly per environment</li>
+                <li>Logging and error reporting still work</li>
+                <li>Database connections and pools are healthy</li>
+              </ul>
+              <p><strong>Optional:</strong> quick code-quality pass to remove dead code and outdated comments.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Deployment + Handoff -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">🚀</div>
+          <div>
+            <div class="section-kicker">5. Deployment & Handoff</div>
+            <div class="section-title">Shipping the upgraded app</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <ol>
+            <li>Build release artifact (<span class="code">bootJar</span> or war).</li>
+            <li>Deploy to staging / test environment.</li>
+            <li>Run smoke test matrix and confirm logs are clean.</li>
+            <li>Perform production deployment under existing MSSU change process.</li>
+            <li>Create an <strong>Upgrade Summary</strong>:
+              <ul>
+                <li>Old vs new Grails / Java / plugin versions</li>
+                <li>Config and GORM changes</li>
+                <li>Known risks and follow-up items</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. Common Issues Cheat Sheet -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">🩹</div>
+          <div>
+            <div class="section-kicker">6. Common Issues Cheat Sheet</div>
+            <div class="section-title">Things that usually bite first</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <ul>
+            <li><strong>Missing methods / NoSuchMethodError</strong> — outdated plugins or removed GORM APIs.</li>
+            <li><strong>GSP tag failures</strong> — custom or plugin taglibs not compatible with Grails 6.</li>
+            <li><strong>JSON / XML serialization changes</strong> — old converters vs newer Jackson-based behavior.</li>
+            <li><strong>Database connection issues</strong> — config keys changed when moving to <span class="code">application.yml</span>.</li>
+            <li><strong>Asset pipeline / static resources</strong> — old asset plugins or build steps no longer valid.</li>
+            <li><strong>Circular dependency errors</strong> — service wiring that was tolerated before, but now fails.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. Upgrade Order Recommendation -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-icon">📈</div>
+          <div>
+            <div class="section-kicker">7. Upgrade Order</div>
+            <div class="section-title">Which app goes first?</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <ol>
+            <li>
+              <strong>Start with a small, low-risk app.</strong><br />
+              Use this to discover patterns, build muscle memory, and refine this playbook.
+            </li>
+            <li>
+              <strong>Move to medium-complexity apps.</strong><br />
+              Apply what you learned; improve automation and checklists.
+            </li>
+            <li>
+              <strong>Save large or mission-critical apps for last.</strong><br />
+              Only upgrade once the process is boring and predictable, with good rollback options.
+            </li>
+          </ol>
+          <p>By the time you reach the critical systems, the upgrade process should feel like a checklist, not an experiment.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="footer-note">
+      Keep this sheet near your desk while upgrading — if a step isn’t written down, don’t wing it.
+    </div>
+  </div>
+</body>
+</html>
